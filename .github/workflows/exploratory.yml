@@ -1,4 +1,4 @@
-name: Teste Exploratório (Discovery)
+name: Teste Exploratório
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  k6-discovery:
+  k6-exploratory:
     runs-on: ubuntu-latest
     environment: qld
 
@@ -32,14 +32,14 @@ jobs:
       - name: Instalar k6
         uses: grafana/setup-k6-action@v1
 
-      - name: Executar discovery.js
+      - name: Executar exploratory.js
         env:
           BASE_URL: ${{ vars.BASE_URL }}
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
           mkdir -p public-report
-          k6 run tests/k6/discovery.js
+          k6 run tests/k6/exploratory.js
 
       - name: Exibir logs da API em caso de falha
         if: failure()
@@ -50,8 +50,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: relatorio-discovery
-          path: public-report/discovery.html
+          name: relatorio-exploratory
+          path: public-report/exploratory.html
 
       - name: Publicar relatório no GitHub Pages
         if: always()

@@ -3,8 +3,6 @@ name: Testes de Performance k6
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +20,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Instalar dependências e iniciar API
         working-directory: api
@@ -44,9 +42,9 @@ jobs:
         run: |
           mkdir -p public-report
           STATUS=0
+          DATA_EXECUCAO=$(TZ='Europe/Lisbon' date '+%d/%m/%Y às %H:%M:%S')
 
-          # Cria a página inicial (index.html) com o menu de todos os relatórios
-          cat << 'EOF' > public-report/index.html
+          cat << EOF > public-report/index.html
           <!DOCTYPE html>
           <html lang="pt">
           <head>
@@ -55,7 +53,8 @@ jobs:
             <title>Relatórios de Performance - k6</title>
             <style>
               body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; }
-              h1 { color: #a855f7; }
+              h1 { color: #a855f7; margin-bottom: 4px; }
+              .subtitle { color: #94a3b8; font-size: 0.9rem; margin-top: 0; margin-bottom: 24px; }
               ul { list-style: none; padding: 0; }
               li { margin: 10px 0; }
               a { display: block; padding: 14px; background: #1e293b; color: #38bdf8; text-decoration: none; border-radius: 6px; font-weight: 600; border: 1px solid #334155; }
@@ -64,6 +63,7 @@ jobs:
           </head>
           <body>
             <h1>Relatórios de Testes de Carga (k6)</h1>
+            <p class="subtitle">Última execução: ${DATA_EXECUCAO}</p>
             <ul>
           EOF
 

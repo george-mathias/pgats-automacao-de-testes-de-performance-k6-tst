@@ -1,11 +1,10 @@
 import { check } from 'k6'
 import { Trend, Rate } from 'k6/metrics'
 import exec from 'k6/execution'
-import { htmlReport } from "https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js"
-import { textSummary } from "https://jslib.k6.io/k6-summary/0.0.1/index.js"
 import { getHealthStatusAction } from './actions/health.action.js'
 import { generatedUsers } from './utils/user.util.js'
 import { postAuthRegisterRequest } from './requests/auth.request.js'
+import { generateSummary } from './utils/report.util.js'
 
 const postUserRegisterTestDuration = new Trend('post_user_register_duration', true)
 const postUserRegisterTestFailed = new Rate('post_user_register_failed', true)
@@ -50,8 +49,5 @@ export function postUserRegisterTest() {
 }
 
 export function handleSummary(data) {
-    return {
-        "public-report/userRegister.html": htmlReport(data, { title: "User Register Test (userRegister)" }),
-        stdout: textSummary(data, { indent: " ", enableColors: true }),
-    }
+    return generateSummary(data, 'userRegister', 'User Register Test')
 }

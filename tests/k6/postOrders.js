@@ -1,11 +1,10 @@
 import { check } from 'k6'
 import { Trend, Rate } from 'k6/metrics'
-import { htmlReport } from "https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js"
-import { textSummary } from "https://jslib.k6.io/k6-summary/0.0.1/index.js"
 import { getHealthStatusAction } from './actions/health.action.js'
 import { authUserSetupAction } from './actions/auth.action.js'
 import { catalogSetup } from './flows/catalogSetup.flow.js'
 import { checkout } from './flows/checkout.flow.js'
+import { generateSummary } from './utils/report.util.js'
 
 const postOrdersDuration = new Trend('post_orders_duration', true)
 const postOrdersFailed = new Rate('post_orders_failed', true)
@@ -55,8 +54,5 @@ export function postOrdersTest(data) {
 }
 
 export function handleSummary(data) {
-    return {
-        "public-report/postOrders.html": htmlReport(data, { title: "Post Orders (postOrders)" }),
-        stdout: textSummary(data, { indent: " ", enableColors: true }),
-    }
+    return generateSummary(data, 'postOrders', 'Post Orders Test')
 }

@@ -1,11 +1,10 @@
 import { check } from 'k6'
 import { Trend, Rate } from 'k6/metrics'
 import exec from 'k6/execution'
-import { htmlReport } from "https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js"
-import { textSummary } from "https://jslib.k6.io/k6-summary/0.0.1/index.js"
 import { getHealthStatusAction } from './actions/health.action.js'
 import { generatedUsers } from './utils/user.util.js'
 import { postAuthLoginRequest, postAuthRegisterRequest } from './requests/auth.request.js'
+import { generateSummary } from './utils/report.util.js'
 
 const postAuthLoginDuration = new Trend('post_auth_login_duration', true)
 const postAuthLoginFailed = new Rate('post_auth_login_failed', true)
@@ -66,8 +65,5 @@ export function postAuthLoginTest() {
 }
 
 export function handleSummary(data) {
-    return {
-        "public-report/userAuth.html": htmlReport(data, { title: "Authentication Test (userAuth)" }),
-        stdout: textSummary(data, { indent: " ", enableColors: true }),
-    }
+    return generateSummary(data, 'userAuth', 'User Auth Test')
 }

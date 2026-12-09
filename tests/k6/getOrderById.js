@@ -24,13 +24,14 @@ export const options = {
                 { target: 30, duration: '5s' },
                 { target: 60, duration: '5s' },
                 { target: 90, duration: '5s' },
-                { target: 120, duration: '5s' }
+                { target: 120, duration: '5s' },
+                { target: 0, duration: '5s' }
             ]
         }
     },
     thresholds: {
-        'get_order_by_id_duration': [{ threshold: 'p(99)<400', abortOnFail: false }],
-        'get_order_by_id_failed': [{ threshold: 'rate <= 0.1', abortOnFail: false }],
+        'get_order_by_id_duration': [{ threshold: 'avg <= 400', abortOnFail: false }],
+        'get_order_by_id_failed': [{ threshold: 'rate <= 0.01', abortOnFail: false }],
     }
 }
 

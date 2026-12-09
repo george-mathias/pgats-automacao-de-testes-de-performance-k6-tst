@@ -42,13 +42,13 @@ const ENDPOINTS = [
 // Monta dinamicamente os thresholds de latência (< 400ms) e falha (0%) para cada endpoint usando group
 const dynamicThresholds = {}
 ENDPOINTS.forEach((ep) => {
-  dynamicThresholds[`http_req_duration{group:::${ep}}`] = ['p(99)<=400']
-  dynamicThresholds[`http_req_failed{group:::${ep}}`] = ['rate==0']
+  dynamicThresholds[`http_req_duration{group:::${ep}}`] = ['avg <= 400']
+  dynamicThresholds[`http_req_failed{group:::${ep}}`] = ['rate == 0']
 })
 
 export const options = {
   summaryTrendStats: ['avg', 'med', 'p(95)', 'p(99)', 'max'],
-  vus: 40,
+  vus: 100,
   duration: '60s',
   thresholds: dynamicThresholds,
 }

@@ -7,7 +7,7 @@ export function getUserDetailsAction(token) {
     const res = getUsersMeRequest(token)
 
     const isSuccess = check(res, {
-        'createProduct: status is 200': (r) => r.status === 200,
+        'getUser: status is 200': (r) => r.status === 200,
     });
 
     if (!isSuccess) {
@@ -29,11 +29,11 @@ export function updateUserAction(token) {
     const res = getUsersMeRequest(token)
 
     const isSuccess = check(res, {
-        'createProduct: status is 200': (r) => r.status === 200,
+        'updateUser: status is 200': (r) => r.status === 200,
     });
 
     if (!isSuccess) {
-        console.error(`Failed to get user details. Status: ${res.status}`)
+        console.error(`Failed to update user details. Status: ${res.status}`)
         return null
     }
 

@@ -46,12 +46,6 @@ export function authUserRegisterAction(userData) {
  * }
  */
 export function authUserAction(userData) {
-    // console.log('userData: ', userData)
-
-    // if(!userData.email || !userData.password) {
-    //     exec.test.abort('Setup failed: email or password not configured.')
-    // }
-
 
     const res = postAuthLoginRequest(userData)
 

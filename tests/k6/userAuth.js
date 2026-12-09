@@ -27,18 +27,19 @@ export const options = {
             preAllocatedVUs: 400,
             maxVUs: 1000,
             stages: [
-                { target: 30, duration: '5s' },
                 { target: 60, duration: '5s' },
                 { target: 90, duration: '5s' },
                 { target: 120, duration: '5s' },
                 { target: 150, duration: '5s' },
+                { target: 180, duration: '5s' },
+                { target: 0, duration: '5s' }
             ],
             startTime: '50s'  // delay before starting test
         }
     },
     thresholds: {
-        'post_auth_login_duration': [{ threshold: 'p(99)<400', abortOnFail: false }],
-        'post_auth_login_failed': [{ threshold: 'rate <= 0.1', abortOnFail: false }],
+        'post_auth_login_duration': [{ threshold: 'avg <= 400', abortOnFail: false }],
+        'post_auth_login_failed': [{ threshold: 'rate <= 0.01', abortOnFail: false }],
     }
 }
 

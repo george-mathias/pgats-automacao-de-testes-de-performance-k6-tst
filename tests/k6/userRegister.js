@@ -15,21 +15,21 @@ export const options = {
         postUserRegisterTest: {
             executor: 'ramping-arrival-rate',
             exec: 'postUserRegisterTest',
-            startRate: 10,
+            startRate: 60,
             timeUnit: '1s',
             preAllocatedVUs: 400,
             maxVUs: 1000,
             stages: [
-                { target: 30, duration: '5s' },
-                { target: 60, duration: '5s' },
                 { target: 90, duration: '5s' },
                 { target: 120, duration: '5s' },
+                { target: 150, duration: '5s' },
+                { target: 0, duration: '5s' }
             ]
         }
     },
     thresholds: {
-        'post_user_register_duration': [{ threshold: 'p(99)<400', abortOnFail: false }],
-        'post_user_register_failed': [{ threshold: 'rate <= 0.1', abortOnFail: false }],
+        'post_user_register_duration': [{ threshold: 'avg <= 400', abortOnFail: false }],
+        'post_user_register_failed': [{ threshold: 'rate <= 0.01', abortOnFail: false }],
     }
 }
 

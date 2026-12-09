@@ -1,0 +1,7 @@
+# local environment variables
+/tests/k6/configs/config.json
+
+# several
+diagram.*
+endpoints-api-structure.md
+/public-report

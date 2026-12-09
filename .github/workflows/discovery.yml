@@ -1,0 +1,62 @@
+name: Teste Exploratório (Discovery)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  k6-discovery:
+    runs-on: ubuntu-latest
+    environment: qld
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependências e iniciar API
+        working-directory: api
+        env:
+          PORT: 3000
+        run: |
+          npm ci --omit=dev
+          nohup npm start </dev/null >api.log 2>&1 &
+          npx --yes wait-on tcp:localhost:3000 --timeout 30000 || (cat api.log && exit 1)
+
+      - name: Instalar k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Executar discovery.js
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          mkdir -p public-report
+          k6 run tests/k6/discovery.js
+
+      - name: Exibir logs da API em caso de falha
+        if: failure()
+        working-directory: api
+        run: cat api.log || true
+
+      - name: Guardar relatório HTML como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-discovery
+          path: public-report/discovery.html
+
+      - name: Publicar relatório no GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public-report
+          keep_files: true

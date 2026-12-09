@@ -70,8 +70,8 @@ jobs:
           for file in tests/k6/*.js; do
             nome=$(basename "$file" .js)
 
-            # Ignora o discovery.js (executado apenas no workflow dedicado)
-            if [[ "$nome" == "discovery" ]]; then
+            # Ignora o exploratory.js (executado apenas no workflow dedicado)
+            if [[ "$nome" == "exploratory" ]]; then
               echo "=== Ignorando $nome ==="
               continue
             fi

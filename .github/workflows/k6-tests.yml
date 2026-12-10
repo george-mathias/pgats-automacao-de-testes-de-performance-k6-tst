@@ -78,11 +78,11 @@ jobs:
 
             echo "=== Executando $nome ==="
             k6 run "$file" || STATUS=1
-            echo "<li><a href=\"./${nome}.html\">📊 ${nome}</a></li>" >> public-report/index.html
+            echo "<li><a href=\"./${nome}.html\">📊 ${nome} | last execution: ${DATA_EXECUCAO}</a></li>" >> public-report/index.html
           done
 
           # Adiciona o link do exploratory na mesma lista e fecha o HTML
-          echo "<li><a href=\"./exploratory.html\">🔍 exploratory (Exploratório)</a></li>" >> public-report/index.html
+          echo "<li><a href=\"./exploratory.html\">🔍 exploratory | last execution: ${DATA_EXECUCAO}</a></li>" >> public-report/index.html
           echo "</ul></body></html>" >> public-report/index.html
           exit $STATUS
 

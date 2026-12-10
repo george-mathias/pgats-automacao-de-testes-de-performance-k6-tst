@@ -46,6 +46,10 @@ jobs:
         working-directory: api
         run: cat api.log || true
 
+      - name: Guardar data da execução do exploratory
+        if: always()
+        run: TZ='Europe/Lisbon' date '+%d/%m/%Y às %H:%M:%S' > public-report/exploratory-date.txt
+
       - name: Guardar relatório HTML como artefacto
         if: always()
         uses: actions/upload-artifact@v4

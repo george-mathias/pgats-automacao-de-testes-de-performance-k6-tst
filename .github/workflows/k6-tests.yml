@@ -63,7 +63,7 @@ jobs:
           </head>
           <body>
             <h1>Relatórios de Testes de Carga (k6)</h1>
-            <p class="subtitle">Última execução: ${DATA_EXECUCAO}</p>
+            <p class="subtitle">Última execução (k6-tests): ${DATA_EXECUCAO}</p>
             <ul>
           EOF
 
@@ -81,9 +81,18 @@ jobs:
             echo "<li><a href=\"./${nome}.html\">📊 ${nome} | last execution: ${DATA_EXECUCAO}</a></li>" >> public-report/index.html
           done
 
-          # Adiciona o link do exploratory na mesma lista e fecha o HTML
-          echo "<li><a href=\"./exploratory.html\">🔍 exploratory | last execution: ${DATA_EXECUCAO}</a></li>" >> public-report/index.html
-          echo "</ul></body></html>" >> public-report/index.html
+          # Adiciona o link do exploratory (data carregada via exploratory-date.txt) e fecha o HTML
+          echo '<li><a href="./exploratory.html">🔍 exploratory | last execution: <span id="exp-date">aguardando execução</span></a></li>' >> public-report/index.html
+          cat << 'SCRIPT' >> public-report/index.html
+          </ul>
+          <script>
+            fetch('./exploratory-date.txt?t=' + Date.now())
+              .then(r => r.ok ? r.text() : Promise.reject())
+              .then(d => { if (d.trim()) document.getElementById('exp-date').textContent = d.trim(); })
+              .catch(() => {});
+          </script>
+          </body></html>
+          SCRIPT
           exit $STATUS
 
       - name: Exibir logs da API em caso de falha

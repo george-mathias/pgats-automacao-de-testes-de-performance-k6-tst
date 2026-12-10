@@ -16,14 +16,21 @@
 </head>
 <body>
   <h1>Relatórios de Testes de Carga (k6)</h1>
-  <p class="subtitle">Última execução: 10/12/2026 às 08:37:39</p>
+  <p class="subtitle">Última execução (k6-tests): 10/12/2026 às 17:28:12</p>
   <ul>
-<li><a href="./getOrderById.html">📊 getOrderById | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./getOrders.html">📊 getOrders | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./getProducts.html">📊 getProducts | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./getSearchProducts.html">📊 getSearchProducts | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./postOrders.html">📊 postOrders | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./userAuth.html">📊 userAuth | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./userRegister.html">📊 userRegister | last execution: 10/12/2026 às 08:37:39</a></li>
-<li><a href="./exploratory.html">🔍 exploratory | last execution: 10/12/2026 às 08:37:39</a></li>
-</ul></body></html>
+<li><a href="./getOrderById.html">📊 getOrderById | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./getOrders.html">📊 getOrders | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./getProducts.html">📊 getProducts | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./getSearchProducts.html">📊 getSearchProducts | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./postOrders.html">📊 postOrders | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./userAuth.html">📊 userAuth | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./userRegister.html">📊 userRegister | last execution: 10/12/2026 às 17:28:12</a></li>
+<li><a href="./exploratory.html">🔍 exploratory | last execution: <span id="exp-date">aguardando execução</span></a></li>
+</ul>
+<script>
+  fetch('./exploratory-date.txt?t=' + Date.now())
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(d => { if (d.trim()) document.getElementById('exp-date').textContent = d.trim(); })
+    .catch(() => {});
+</script>
+</body></html>
